@@ -7,9 +7,9 @@
     <!-- Link to our custom CSS -->
     <link rel="stylesheet" href="/css/hvid-player.css">
 </head>
-<body style="background: #f4f4f9; font-family: sans-serif; padding: 20px;">
+<body style="background: #0e1219; font-family: sans-serif; padding: 20px; color: #f4f5f7;">
 
-    <h2 style="text-align: center; color: #333;">HVid Custom Player</h2>
+    <h2 style="text-align: center; color: #f4f5f7;">HVid Custom Player</h2>
 
     <!-- Hvid Player Structure -->
     <div class="hvid-container" id="hvid-container">
@@ -38,23 +38,44 @@
     </div>
 
     <!-- Video List / Playlist Below -->
-    <div style="max-width: 800px; margin: 30px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <h3>Video List</h3>
+    <div style="max-width: 800px; margin: 30px auto; background: #171d28; padding: 20px; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.08);">
+        <h3 style="color:#f4f5f7;">Video List</h3>
         <ul style="list-style: none; padding: 0;" id="video-list">
             <% if (typeof videos !== 'undefined' && videos.length > 0) { %>
                 <% videos.forEach(function(video) { %>
-                    <li style="padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; color: #4f46e5; font-weight: bold;" 
+                    <li style="padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; color: #b8f36b; font-weight: bold;" 
                         onclick="document.getElementById('hvid-video').src='<%= video.embedUrl %>'; document.getElementById('hvid-video').play();">
                         ▶ <%= video.title %>
                     </li>
                 <% }); %>
             <% } else { %>
-                <p>No videos available.</p>
+                <p style="color:#9aa3b2;">No videos available.</p>
             <% } %>
         </ul>
     </div>
 
     <!-- Link to our custom JS -->
     <script src="/js/hvid-player.js"></script>
+    <script>
+        (function () {
+            var accents = [
+                { a: '#b8f36b', r: '184,243,107' },
+                { a: '#5eead4', r: '94,234,212' },
+                { a: '#7dd3fc', r: '125,211,252' },
+                { a: '#8fa7ff', r: '143,167,255' },
+                { a: '#b4a0ff', r: '180,160,255' },
+                { a: '#fb8fa3', r: '251,143,163' },
+                { a: '#ffa588', r: '255,165,136' },
+                { a: '#fbbf24', r: '251,191,36' }
+            ];
+            function applyRandom() {
+                var pick = accents[Math.floor(Math.random() * accents.length)];
+                document.documentElement.style.setProperty('--accent', pick.a);
+                document.documentElement.style.setProperty('--accent-rgb', pick.r);
+            }
+            applyRandom();
+            document.addEventListener('click', applyRandom);
+        })();
+    </script>
 </body>
 </html>

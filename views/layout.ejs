@@ -9,58 +9,74 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
+        :root {
+            --bg: #0e1219;
+            --bg-soft: #141a24;
+            --surface: #171d28;
+            --surface-2: #1c2432;
+            --text: #f4f5f7;
+            --muted: #9aa3b2;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-strong: rgba(255, 255, 255, 0.16);
+            --accent: #b8f36b;
+            --accent-rgb: 184, 243, 107;
+        }
+
         body { 
             margin: 0; 
             padding: 0; 
-            background-color: #d3d3d3;
+            background:
+                radial-gradient(ellipse 90% 55% at 50% -10%, rgba(var(--accent-rgb), 0.16), transparent 75%),
+                linear-gradient(180deg, #121a25 0%, #111722 58%, #0e1420 100%);
             font-family: 'Inter', sans-serif; 
-            color: #1e293b;
+            color: var(--text);
             -webkit-font-smoothing: antialiased;
+            transition: background 450ms ease, color 300ms ease;
         }
 
         * { box-sizing: border-box; }
 
-        .top-header { text-align: center; padding: 30px 0 20px 0; background-color: #d3d3d3; }
+        .top-header { text-align: center; padding: 30px 0 20px 0; background: transparent; }
 
         .brand-container { 
-            display: inline-block; padding: 10px 30px; border: 1px solid #e2e8f0; 
-            border-radius: 50px; background-color: #ffffff; text-decoration: none; 
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); transition: all 0.3s ease; 
+            display: inline-block; padding: 10px 30px; border: 1px solid rgba(var(--accent-rgb), 0.28); 
+            border-radius: 50px; background-color: rgba(20, 26, 36, 0.9); text-decoration: none; 
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 24px rgba(var(--accent-rgb), 0.06); transition: all 0.3s ease; 
         }
 
-        .brand-container:hover { transform: translateY(-2px); border-color: #0ea5e9; box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15); }
+        .brand-container:hover { transform: translateY(-2px); border-color: rgba(var(--accent-rgb), 0.55); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 28px rgba(var(--accent-rgb), 0.12); }
         
-        .brand-text { font-size: 1.6rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; transition: color 0.3s; }
-        .brand-container:hover .brand-text { color: #0ea5e9; }
+        .brand-text { font-size: 1.6rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; transition: color 0.3s; }
+        .brand-container:hover .brand-text { color: var(--accent); }
 
         .navbar { 
-            background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); 
-            -webkit-backdrop-filter: blur(12px); width: 100%; padding: 12px 0; 
+            background-color: rgba(14, 18, 25, 0.82); backdrop-filter: blur(14px); 
+            -webkit-backdrop-filter: blur(14px); width: 100%; padding: 12px 0; 
             text-align: center; position: sticky; top: 0; z-index: 1000;
-            border-bottom: 1px solid #e2e8f0; white-space: nowrap; overflow-x: auto; 
+            border-bottom: 1px solid var(--line); white-space: nowrap; overflow-x: auto; 
             -ms-overflow-style: none; scrollbar-width: none; 
         }
 
         .navbar::-webkit-scrollbar { display: none; }
         .navbar a { 
-            color: #475569; text-decoration: none; padding: 8px 20px; 
+            color: #b8c1cf; text-decoration: none; padding: 8px 20px; 
             font-size: 0.95rem; font-weight: 600; display: inline-block; 
             margin: 0 4px; border-radius: 20px; transition: all 0.25s ease; 
         }
-        .navbar a:hover { background-color: #f0f9ff; color: #0ea5e9; }
+        .navbar a:hover { background-color: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
 
         .content { max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 60vh; }
 
-        .custom-footer { background-color: #0f172a; color: #f8fafc; padding: 45px 20px; text-align: center; border-top: 1px solid #1e293b; }
+        .custom-footer { background-color: #0b0f16; color: #f8fafc; padding: 45px 20px; text-align: center; border-top: 1px solid var(--line); }
         .footer-content { display: flex; flex-direction: column; align-items: center; gap: 10px; }
         
         .footer-link {
-            color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.95rem;
-            transition: all 0.2s; background: rgba(56, 189, 248, 0.08);
-            padding: 6px 18px; border-radius: 20px; border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: all 0.2s; background: rgba(var(--accent-rgb), 0.08);
+            padding: 6px 18px; border-radius: 20px; border: 1px solid rgba(var(--accent-rgb), 0.22);
         }
-        .footer-link:hover { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; transform: translateY(-1px); }
-        .footer-text { font-size: 0.95rem; color: #94a3b8; font-weight: 400; }
+        .footer-link:hover { background: rgba(var(--accent-rgb), 0.14); color: #d7ff98; transform: translateY(-1px); }
+        .footer-text { font-size: 0.95rem; color: #9aa3b2; font-weight: 400; }
 
         @media (max-width: 600px) {
             .content { padding: 25px 15px; }
@@ -98,5 +114,26 @@
         </div>
     </footer>
 
+    <script>
+        (function () {
+            var accents = [
+                { a: '#b8f36b', r: '184,243,107' },
+                { a: '#5eead4', r: '94,234,212' },
+                { a: '#7dd3fc', r: '125,211,252' },
+                { a: '#8fa7ff', r: '143,167,255' },
+                { a: '#b4a0ff', r: '180,160,255' },
+                { a: '#fb8fa3', r: '251,143,163' },
+                { a: '#ffa588', r: '255,165,136' },
+                { a: '#fbbf24', r: '251,191,36' }
+            ];
+            function applyRandom() {
+                var pick = accents[Math.floor(Math.random() * accents.length)];
+                document.documentElement.style.setProperty('--accent', pick.a);
+                document.documentElement.style.setProperty('--accent-rgb', pick.r);
+            }
+            applyRandom();
+            document.addEventListener('click', applyRandom);
+        })();
+    </script>
 </body>
 </html>
