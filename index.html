@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="mint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c10">
+  <meta name="description" content="Hasan's personal start page — search, shortcuts, videos, photos, and more.">
+  <title>Hasan — Start</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="public/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5c.7 5.4 4.1 8.8 9.5 9.5-5.4.7-8.8 4.1-9.5 9.5-.7-5.4-4.1-8.8-9.5-9.5 5.4-.7 8.8-4.1 9.5-9.5Z' fill='%23b8f36b'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var accents = ['mint','teal','sky','indigo','violet','rose','coral','amber'];
+      var pick = accents[Math.floor(Math.random() * accents.length)];
+      document.documentElement.setAttribute('data-accent', pick);
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orb orb-one"></span>
+    <span class="ambient-orb orb-two"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Hasan start page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5c.7 5.4 4.1 8.8 9.5 9.5-5.4.7-8.8 4.1-9.5 9.5-.7-5.4-4.1-8.8-9.5-9.5 5.4-.7 8.8-4.1 9.5-9.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">hasan<span class="brand-dot">.</span></span>
+        <span class="brand-badge">START</span>
+      </a>
+
+      <nav class="topnav" aria-label="Pages">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="videos.html">Videos</a>
+        <a href="photos.html">Photos</a>
+        <a href="game.html">Games</a>
+        <a href="pagecontact.html">Contact</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="header-clock" aria-label="Current date and time">
+          <span id="header-date">Today</span>
+          <span id="header-time" class="header-time">--:--</span>
+        </div>
+        <button class="icon-button mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="videos.html">Videos</a>
+      <a href="photos.html">Photos</a>
+      <a href="game.html">Games</a>
+      <a href="pagecontact.html">Contact</a>
+      <a href="admin.html">Manage</a>
+    </nav>
+
+    <main>
+      <section class="hero" aria-labelledby="greeting">
+        <div class="eyebrow"><span class="pulse-dot"></span> A fresh start</div>
+        <h1 id="greeting">Good evening<span class="accent-dot">.</span></h1>
+        <p class="hero-sub" id="hero-date">Make a little room for what matters today.</p>
+
+        <form class="search-bar" id="search-form" role="search" action="#">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+          <label class="sr-only" for="search-input">Search the web</label>
+          <input id="search-input" type="search" placeholder="Search the web…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+          <div class="engine-picker">
+            <label class="sr-only" for="engine-select">Search engine</label>
+            <select id="engine-select" title="Search engine">
+              <option value="google">Google</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="bing">Bing</option>
+              <option value="brave">Brave</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 10 4 4 4-4"></path>
+            </svg>
+          </div>
+        </form>
+      </section>
+
+      <section class="shortcuts-section" aria-labelledby="shortcuts-title">
+        <div class="section-heading">
+          <div class="section-title-wrap">
+            <h2 id="shortcuts-title">Your shortcuts</h2>
+            <span class="count-pill" id="shortcut-count">0</span>
+          </div>
+          <button class="manage-button" id="manage-button" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
+              <circle cx="15" cy="7" r="2"></circle>
+              <circle cx="9" cy="17" r="2"></circle>
+            </svg>
+            <span id="manage-button-label">Manage</span>
+          </button>
+        </div>
+
+        <p class="touch-manage-hint" id="touch-manage-hint">Tap an icon to edit · tap × to remove</p>
+        <div class="shortcut-grid" id="shortcut-grid"></div>
+
+        <p class="arrange-hint" id="arrange-hint" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 5h.01M8 12h.01M8 19h.01M16 5h.01M16 12h.01M16 19h.01" stroke-width="3"></path>
+          </svg>
+          Drag a handle to reorder. Changes save automatically.
+        </p>
+
+        <div class="manage-toolbar" id="manage-toolbar" hidden>
+          <button class="toolbar-button" id="toolbar-add" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            Add shortcut
+          </button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button class="toolbar-button" id="arrange-button" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 5h.01M8 12h.01M8 19h.01M16 5h.01M16 12h.01M16 19h.01" stroke-width="3"></path>
+            </svg>
+            <span id="arrange-button-label">Arrange</span>
+          </button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button class="toolbar-button toolbar-done" id="done-button" type="button">Done</button>
+        </div>
+      </section>
+
+      <section class="shortcuts-section apps-section" aria-labelledby="apps-title">
+        <div class="section-heading">
+          <div class="section-title-wrap">
+            <h2 id="apps-title">My apps</h2>
+            <span class="count-pill" id="app-count">0</span>
+          </div>
+        </div>
+
+        <div class="shortcut-grid" id="app-grid">
+          <!-- Static app tiles to our pages -->
+          <div class="shortcut-item">
+            <a class="shortcut-card" href="videos.html" aria-label="Videos">
+              <span class="shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="6.5" width="13" height="11" rx="2.2"></rect>
+                  <path d="m15.5 10 6-3.2v10.4l-6-3.2z"></path>
+                </svg>
+              </span>
+              <span class="shortcut-label">Videos</span>
+            </a>
+          </div>
+
+          <div class="shortcut-item">
+            <a class="shortcut-card" href="photos.html" aria-label="Photos">
+              <span class="shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                  <circle cx="8.5" cy="9.5" r="1.3"></circle>
+                  <path d="m21 16-5.2-5.2a1 1 0 0 0-1.42 0L5 20"></path>
+                </svg>
+              </span>
+              <span class="shortcut-label">Photos</span>
+            </a>
+          </div>
+
+          <div class="shortcut-item">
+            <a class="shortcut-card" href="game.html" aria-label="Games">
+              <span class="shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 8h10a4 4 0 0 1 4 4v1.5a2.5 2.5 0 0 1-4.4 1.6l-.7-.8a1.8 1.8 0 0 0-1.4-.6h-5a1.8 1.8 0 0 0-1.4.6l-.7.8A2.5 2.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4Z"></path>
+                  <path d="M7.5 11h3M9 9.5v3"></path>
+                  <circle cx="15.5" cy="10.5" r=".8" fill="currentColor" stroke="none"></circle>
+                  <circle cx="17.5" cy="12.5" r=".8" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
+              <span class="shortcut-label">Games</span>
+            </a>
+          </div>
+
+          <div class="shortcut-item">
+            <a class="shortcut-card" href="pagecontact.html" aria-label="Contact">
+              <span class="shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16v12H4z"></path>
+                  <path d="m22 7-10 7L2 7"></path>
+                </svg>
+              </span>
+              <span class="shortcut-label">Contact</span>
+            </a>
+          </div>
+
+          <div class="shortcut-item">
+            <a class="shortcut-card" href="page3.html" aria-label="HVid player">
+              <span class="shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.5"></circle>
+                  <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"></path>
+                </svg>
+              </span>
+              <span class="shortcut-label">HVid player</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="2.5"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        Your homepage, your way.
+      </span>
+      <span class="footer-hint"><kbd>/</kbd> to search <span class="footer-dot">·</span> Make today a good one.</span>
+    </footer>
+  </div>
+
+  <!-- Shortcut modal -->
+  <div class="modal-overlay" id="shortcutModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcut-dialog-title">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Make it yours</span>
+          <h2 class="modal-title" id="shortcut-dialog-title">Add a shortcut</h2>
+        </div>
+        <button class="modal-close" type="button" id="modalCloseBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="shortcutForm" novalidate>
+          <div class="field">
+            <label for="shortcutNameInput">Name</label>
+            <input id="shortcutNameInput" type="text" maxlength="30" placeholder="e.g. YouTube" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="shortcutUrlInput">Website URL</label>
+            <input id="shortcutUrlInput" type="text" inputmode="url" placeholder="https://..." autocomplete="off" spellcheck="false">
+            <p class="field-help">Paste a full link. If you skip https://, we'll add it.</p>
+            <p class="field-error" id="shortcutFormError"></p>
+          </div>
+          <div class="modal-footer" style="padding:0; border:0; background:transparent; margin-top: 10px;">
+            <button class="secondary-button" type="button" id="modalCancelBtn">Cancel</button>
+            <button class="primary-button" type="submit" id="modalSaveBtn">Save shortcut</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="public/js/main.js"></script>
+</body>
+</html>
