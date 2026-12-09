@@ -1,10 +1,18 @@
-<div style="width: 100%; max-width: 900px; margin: 0 auto; font-family: sans-serif; padding-bottom: 30px;">
+<style>
+    .page1-wrap h2 { color: #f4f5f7 !important; }
+    .page1-wrap .video-card { background: #171d28 !important; box-shadow: 0 8px 24px rgba(0,0,0,0.28) !important; border: 1px solid rgba(255,255,255,0.08); }
+    .page1-wrap .video-card h3 { color: #f4f5f7 !important; }
+    .page1-wrap .desc-box { background: #111722 !important; border-top: 1px solid rgba(255,255,255,0.08) !important; }
+    .page1-wrap .desc-box p { color: #b8c1cf !important; }
+    .page1-wrap .empty-msg { color: #9aa3b2 !important; }
+</style>
+<div class="page1-wrap" style="width: 100%; max-width: 900px; margin: 0 auto; font-family: sans-serif; padding-bottom: 30px;">
     <h2 style="text-align: center; color: #333; margin: 20px 0; font-size: 1.5rem;">YouTube Videos</h2>
 
     <% if (typeof videos !== 'undefined' && videos.length > 0) { %>
         <div style="display: flex; flex-direction: column; gap: 30px;">
             <% videos.forEach(function(video) { %>
-                <div style="background: #ffffff; border-radius: 0; md-border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); overflow: hidden;">
+                <div class="video-card" style="background: #ffffff; border-radius: 0; md-border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); overflow: hidden;">
                     
                     <!-- Title on Top -->
                     <div style="padding: 15px 15px 10px 15px;">
@@ -23,7 +31,7 @@
 
                     <!-- Description at Bottom -->
                     <% if(video.description) { %>
-                        <div style="padding: 12px 15px; background: #f9fafb; border-top: 1px solid #f3f4f6;">
+                        <div class="desc-box" style="padding: 12px 15px; background: #f9fafb; border-top: 1px solid #f3f4f6;">
                             <p style="margin: 0; color: #4b5563; font-size: 0.95rem; line-height: 1.5;"><%= video.description %></p>
                         </div>
                     <% } %>
@@ -32,6 +40,6 @@
             <% }); %>
         </div>
     <% } else { %>
-        <p style="text-align: center; color: #666; padding: 20px;">No videos uploaded yet.</p>
+        <p class="empty-msg" style="text-align: center; color: #666; padding: 20px;">No videos uploaded yet.</p>
     <% } %>
 </div>

@@ -1,7 +1,21 @@
-<div style="max-width: 800px; margin: 40px auto; font-family: sans-serif;">
+<style>
+    .admin-wrap { color: #f4f5f7; }
+    .admin-wrap .admin-card { background: #171d28 !important; border: 1px solid rgba(255,255,255,0.08) !important; box-shadow: 0 10px 28px rgba(0,0,0,0.28) !important; }
+    .admin-wrap h2 { color: #f4f5f7 !important; }
+    .admin-wrap label { color: #d7dce5 !important; }
+    .admin-wrap input, .admin-wrap select, .admin-wrap textarea {
+        background: #111722 !important; color: #f4f5f7 !important; border: 1px solid rgba(255,255,255,0.12) !important;
+    }
+    .admin-wrap input::placeholder, .admin-wrap textarea::placeholder { color: #7f8794 !important; }
+    .admin-wrap small { color: #9aa3b2 !important; }
+    .admin-wrap .video-row { background: #111722 !important; border: 1px solid rgba(255,255,255,0.08) !important; }
+    .admin-wrap .video-row strong { color: #f4f5f7 !important; }
+    .admin-wrap .muted { color: #9aa3b2 !important; }
+</style>
+<div class="admin-wrap" style="max-width: 800px; margin: 40px auto; font-family: sans-serif;">
     
     <!-- Upload Section -->
-    <div style="background: #ffffff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 40px;">
+    <div class="admin-card" style="background: #ffffff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 40px;">
         <h2 style="text-align: center; color: #333; margin-bottom: 25px;">Upload New Video</h2>
         <form action="/upload-video" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
             <div>
@@ -39,13 +53,13 @@
     </div>
 
     <!-- Manage & Delete Section -->
-    <div style="background: #ffffff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <div class="admin-card" style="background: #ffffff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
         <h2 style="text-align: center; color: #e11d48; margin-bottom: 25px;">Manage & Delete Videos</h2>
         
         <% if (typeof videos !== 'undefined' && videos.length > 0) { %>
             <div style="display: flex; flex-direction: column; gap: 15px;">
                 <% videos.forEach(function(video) { %>
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                    <div class="video-row" style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px;">
                         <div>
                             <strong style="color: #333;"><%= video.title %></strong>
                             <span style="background: #e2e8f0; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 10px;"><%= video.pageType %></span>
@@ -61,7 +75,7 @@
                 <% }); %>
             </div>
         <% } else { %>
-            <p style="text-align: center; color: #666;">No videos found to delete.</p>
+            <p class="muted" style="text-align: center; color: #666;">No videos found to delete.</p>
         <% } %>
     </div>
 </div>
